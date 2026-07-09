@@ -1,18 +1,35 @@
 @import "tailwindcss";
 
+/* ============================================================================
+   SAFWAH — Talise design language
+   Light green→cream canvas · dark-green ink · lime highlight · pastel pop-cards
+   Display: Hanken Grotesk 800 UPPERCASE · Body: DM Sans · Data: JetBrains Mono
+   Tokens sampled from talise.io (hero gradient, #15300C ink, #CAFFB8 lime).
+   ========================================================================== */
+
 @theme inline {
-  --color-paper: #ffffff;
-  --color-soft: #f4f4f5;
-  --color-ink: #131316;
-  --color-live: #17a34a;
+  --color-ink: #15300c;      /* dark green — primary text, buttons, ink on light */
+  --color-ink-soft: #2f4a24; /* softened ink for body copy */
+  --color-paper: #f7fcf2;    /* cream — text/detail on dark surfaces */
+  --color-cream: #fbf3ea;    /* warm paper — alternating section base */
+  --color-base: #0a0e0b;     /* near-black green — dark sections + app chrome */
+  --color-lime: #caffb8;     /* signature highlight + accents */
+  --color-mint: #b6f5a0;     /* pop-card — mint */
+  --color-coral: #f58a6e;    /* pop-card — coral */
+  --color-lavender: #c7b2f0; /* pop-card — lavender */
+  --color-butter: #f5d688;   /* pop-card — butter */
+  --color-soft: #eef4e7;     /* subtle tint */
+  --color-live: #1f9d46;     /* live status */
+
   --font-sans: var(--font-dm-sans), sans-serif;
-  --font-display: var(--font-dm-sans), sans-serif;
+  --font-display: var(--font-hanken), var(--font-dm-sans), sans-serif;
   --font-mono: var(--font-jetbrains-mono), monospace;
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #131316;
+  --background: #f7fcf2;
+  --foreground: #15300c;
+  --pop-shadow: 5px 8px 0 0 #101d0b; /* solid offset shadow behind pop-cards */
 }
 
 html {
@@ -31,71 +48,186 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-::selection { background: #131316; color: #ffffff; }
+::selection { background: #caffb8; color: #15300c; }
 
-/* ---------- Type — Mobbin register: big, tight, centered ---------- */
+/* ---------- The signature hero canvas ---------- */
+.canvas-hero {
+  background: radial-gradient(120% 90% at 12% -5%, #e6f9d6 0%, #f7fcf2 46%, #ffeede 100%);
+}
+.canvas-cream { background: #fbf3ea; }
+.canvas-dark  { background: #0a0e0b; color: #f2f4f2; }
+
+/* ---------- Display type — Hanken Grotesk, uppercase, tight ---------- */
 .display {
   font-family: var(--font-display);
-  font-weight: 600;
-  letter-spacing: -0.035em;
-  line-height: 0.98;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.03em;
+  line-height: 0.96;
+  color: var(--color-ink);
 }
-.display-hero { font-size: clamp(2.6rem, 7.6vw, 5.25rem); }
-.display-xl   { font-size: clamp(2.4rem, 6.5vw, 4.5rem); }
-.display-lg   { font-size: clamp(1.9rem, 4.6vw, 3.4rem); }
-.font-mono { font-family: var(--font-mono); }
-.subtle { font-weight: 300; color: rgba(19, 19, 22, 0.55); }
+.d-hero { font-size: clamp(2.9rem, 8vw, 6.5rem); }
+.d-xl   { font-size: clamp(2.3rem, 5.6vw, 4.4rem); }
+.d-lg   { font-size: clamp(1.7rem, 3.4vw, 2.7rem); }
+.canvas-dark .display { color: #f2f4f2; }
 
-/* ---------- Premium surface ---------- */
+/* Lime highlighter behind key phrases — clones across line breaks */
+.hl {
+  background: #caffb8;
+  color: #15300c;
+  padding: 0.01em 0.15em;
+  border-radius: 0.1em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* ---------- Eyebrow — mono, uppercase, spaced ---------- */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: #4a6b3a;
+}
+.eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid rgba(21, 48, 12, 0.1);
+  box-shadow: 0 1px 2px rgba(21, 48, 12, 0.04);
+}
+.dot-live {
+  width: 6px; height: 6px; border-radius: 999px; background: #1f9d46;
+  box-shadow: 0 0 0 3px rgba(31, 157, 70, 0.18);
+}
+
+/* ---------- Body copy ---------- */
+.lead { color: rgba(21, 48, 12, 0.62); line-height: 1.55; }
+.canvas-dark .lead { color: rgba(242, 244, 242, 0.6); }
+.font-mono { font-family: var(--font-mono); }
+
+/* ---------- Buttons — pill ---------- */
+.btn-dark {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  padding: 0.85rem 1.5rem; border-radius: 999px;
+  background: #15300c; color: #f7fcf2;
+  font-weight: 600; font-size: 0.98rem; line-height: 1;
+  transition: transform 0.25s cubic-bezier(0.22,1,0.36,1), background 0.2s;
+}
+.btn-dark:hover { transform: translateY(-2px); background: #1c3f10; }
+.btn-dark:active { transform: translateY(0); }
+.btn-ghost {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  padding: 0.85rem 1.5rem; border-radius: 999px;
+  background: transparent; color: #15300c;
+  border: 1px solid rgba(21, 48, 12, 0.18);
+  font-weight: 600; font-size: 0.98rem; line-height: 1;
+  transition: background 0.2s, border-color 0.2s;
+}
+.btn-ghost:hover { background: rgba(21, 48, 12, 0.05); border-color: rgba(21,48,12,0.3); }
+.btn-lime {
+  background: #caffb8; color: #15300c; border: none;
+}
+.btn-lime:hover { background: #b6f5a0; }
+
+/* ---------- Pop-cards — pastel fill + solid offset shadow ---------- */
+.pop {
+  position: relative;
+  border-radius: 22px;
+  box-shadow: var(--pop-shadow);
+  border: 1px solid rgba(16, 29, 11, 0.14);
+  transition: transform 0.28s cubic-bezier(0.22,1,0.36,1), box-shadow 0.28s;
+}
+.pop:hover { transform: translate(-2px, -3px); box-shadow: 8px 12px 0 0 #101d0b; }
+.pop-mint     { background: #b6f5a0; }
+.pop-coral    { background: #f58a6e; }
+.pop-lavender { background: #c7b2f0; }
+.pop-butter   { background: #f5d688; }
+.pop-lime     { background: #d8f5c6; }
+.pop-paper    { background: #ffffff; }
+
+/* Card meta */
+.card-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem; font-weight: 500; text-transform: uppercase;
+  letter-spacing: 0.18em; color: rgba(21, 48, 12, 0.55);
+}
+.card-title { font-weight: 700; font-size: 1.35rem; letter-spacing: -0.01em; color: #15300c; }
+.card-body  { color: rgba(21, 48, 12, 0.62); font-size: 0.95rem; line-height: 1.5; }
+
+/* Icon chip on cards */
+.chip {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border-radius: 13px;
+  background: rgba(16, 29, 11, 0.1); color: #15300c;
+}
+/* Numbered badge */
+.badge-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; border-radius: 12px;
+  background: #15300c; color: #f7fcf2;
+  font-family: var(--font-mono); font-weight: 700; font-size: 0.95rem;
+}
+
+/* ---------- Data receipt card (dark) ---------- */
+.receipt-dark {
+  background: #14300a; color: #eef7e6; border-radius: 22px;
+  box-shadow: 6px 9px 0 0 rgba(10,20,6,0.55);
+}
+.receipt-mute { color: rgba(238, 247, 230, 0.5); }
+
+/* ---------- Floating bottom nav (Talise signature) ---------- */
+.floating-nav {
+  position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%);
+  z-index: 60;
+  display: flex; align-items: center; gap: 0.15rem;
+  padding: 0.35rem; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(21, 48, 12, 0.08);
+  box-shadow: 0 10px 34px -12px rgba(16, 29, 11, 0.3);
+  backdrop-filter: blur(14px);
+}
+.floating-nav a {
+  padding: 0.5rem 0.95rem; border-radius: 999px; font-size: 0.85rem; font-weight: 500;
+  color: rgba(21, 48, 12, 0.7); white-space: nowrap; transition: color 0.15s, background 0.15s;
+}
+.floating-nav a:hover { color: #15300c; background: rgba(21, 48, 12, 0.05); }
+.floating-nav a.cta { background: #15300c; color: #f7fcf2; font-weight: 600; }
+.floating-nav a.cta:hover { background: #1c3f10; }
+
+/* ---------- Entrance — pure CSS so visibility never depends on JS ---------- */
+@keyframes heroRise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+.rise > * { opacity: 0; animation: heroRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.rise > *:nth-child(1) { animation-delay: 0.04s; }
+.rise > *:nth-child(2) { animation-delay: 0.12s; }
+.rise > *:nth-child(3) { animation-delay: 0.2s; }
+.rise > *:nth-child(4) { animation-delay: 0.28s; }
+.rise > *:nth-child(5) { animation-delay: 0.36s; }
+@media (prefers-reduced-motion: reduce) { .rise > * { opacity: 1; animation: none; } }
+
+@keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+.floaty { animation: floaty 5s ease-in-out infinite; }
+@keyframes spinSlow { to { transform: rotate(360deg); } }
+.spin-slow { animation: spinSlow 40s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .floaty, .spin-slow { animation: none; } }
+
+/* ---------- Back-compat for /personal and /business subpages ---------- */
 .premium-card {
   background: #ffffff;
-  border: 1px solid rgba(19, 19, 22, 0.08);
-  border-radius: 24px;
-  box-shadow: 0 1px 2px rgba(19, 19, 22, 0.04), 0 12px 32px -14px rgba(19, 19, 22, 0.14);
-}
-
-/* Screenshot tile in the marquee walls */
-.shot-tile {
-  flex: 0 0 auto;
+  border: 1px solid rgba(21, 48, 12, 0.1);
   border-radius: 22px;
-  overflow: hidden;
-  border: 1px solid rgba(19, 19, 22, 0.07);
-  background: #f4f4f5;
-  box-shadow: 0 2px 6px rgba(19, 19, 22, 0.05), 0 22px 48px -26px rgba(19, 19, 22, 0.3);
+  box-shadow: 0 1px 2px rgba(21, 48, 12, 0.04), 0 14px 34px -18px rgba(21, 48, 12, 0.16);
 }
-.shot-tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
-/* ---------- Auto-scrolling marquee walls (pure CSS, robust) ---------- */
-.marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-.marquee-track { display: flex; width: max-content; gap: 1.25rem; will-change: transform; }
-.marquee-l { animation: marquee-l var(--dur, 60s) linear infinite; }
-.marquee-r { animation: marquee-r var(--dur, 60s) linear infinite; }
-.marquee:hover .marquee-track { animation-play-state: paused; }
-@keyframes marquee-l { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-@keyframes marquee-r { from { transform: translateX(-50%); } to { transform: translateX(0); } }
-
-/* Hero entrance — pure CSS so visibility never depends on JS/rAF */
-@keyframes heroRise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
-.hero-rise > * { opacity: 0; animation: heroRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-.hero-rise > *:nth-child(1) { animation-delay: 0.05s; }
-.hero-rise > *:nth-child(2) { animation-delay: 0.13s; }
-.hero-rise > *:nth-child(3) { animation-delay: 0.22s; }
-.hero-rise > *:nth-child(4) { animation-delay: 0.31s; }
-@media (prefers-reduced-motion: reduce) { .hero-rise > * { opacity: 1; animation: none; } }
-
-/* Live status dot */
+/* Live status ring */
 @keyframes pulse-ring {
   0% { transform: scale(0.7); opacity: 0.6; }
   70% { opacity: 0; }
   100% { transform: scale(1.9); opacity: 0; }
 }
 .animate-pulse-ring { animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
-
-/* GSAP entrance primitive — hidden pre-JS, visible under reduced-motion */
-.anim-in { opacity: 0; }
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee-l, .marquee-r { animation: none; }
-  .animate-pulse-ring { animation: none; }
-  .anim-in { opacity: 1 !important; transform: none !important; }
-}
+@media (prefers-reduced-motion: reduce) { .animate-pulse-ring { animation: none; } }
