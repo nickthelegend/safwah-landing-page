@@ -1,76 +1,53 @@
 "use client";
 
-import React, { useRef, useEffect } from "react";
 import Link from "next/link";
 import { Logo } from "./logo";
-import { gsap } from "gsap";
-import { NavBar } from "@/components/ui/nav-bar";
-import { APP_NAV_ITEMS } from "@/components/layout/nav-items";
+
+const TOURIST_URL = process.env.NEXT_PUBLIC_TOURIST_URL || "http://localhost:3001";
+const DOCS_URL = process.env.NEXT_PUBLIC_DOCS_URL || "http://localhost:3003";
+
+const NAV = [
+  { label: "Personal", href: "/personal", external: false },
+  { label: "Business", href: "/business", external: false },
+  { label: "How it works", href: "/#how", external: false },
+  { label: "Docs", href: DOCS_URL, external: true },
+];
 
 export const Header = () => {
-  const logoRef = useRef<HTMLAnchorElement>(null);
-
-  useEffect(() => {
-    // Initial load animation
-    const logo = logoRef.current;
-
-    if (logo) {
-      gsap.fromTo(
-        logo,
-        { opacity: 0, x: -20 },
-        { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" },
-      );
-    }
-  }, []);
-
   return (
-    <header className="sticky top-0 w-full z-50 bg-[#111111] border-b border-[#2a2a2a]">
-      <div className="relative max-w-7xl mx-auto px-6 py-4">
-        <nav className="flex items-center gap-4">
-          {/* Logo */}
-          <Link
-            href="/"
-            ref={logoRef}
-            className="flex items-center gap-2 hover:opacity-80 transition-opacity shrink-0"
-          >
-            <Logo />
-          </Link>
+    <header className="sticky top-0 z-50 w-full px-4 pt-3">
+      <div className="mx-auto flex max-w-5xl items-center rounded-full border border-ink/[0.05] bg-[#eeeef0]/85 px-4 py-2.5 pl-5 shadow-[0_6px_24px_-10px_rgba(19,19,22,0.18)] backdrop-blur-xl">
+        <Link href="/" className="shrink-0 transition-opacity hover:opacity-70">
+          <Logo />
+        </Link>
 
-          {/* Center Navigation */}
-          <div className="hidden md:flex flex-1 justify-center items-center gap-8 min-w-0">
-            {[
-              { label: 'Features', href: '#features' },
-              { label: 'How it works', href: '#how' },
-              { label: 'The apps', href: '#apps' },
-              { label: 'Docs', href: process.env.NEXT_PUBLIC_DOCS_URL || 'http://localhost:3003' },
-            ].map((l) => (
-              <a key={l.href} href={l.href} className="text-sm font-medium text-white/60 hover:text-white transition-colors">
-                {l.label}
-              </a>
-            ))}
+        <div className="ml-auto flex items-center gap-7">
+          <div className="hidden items-center gap-7 md:flex">
+            {NAV.map((l) =>
+              l.external ? (
+                <a key={l.label} href={l.href} className="text-[15px] font-semibold text-ink transition-colors hover:text-ink/55">
+                  {l.label}
+                </a>
+              ) : (
+                <Link key={l.label} href={l.href} className="text-[15px] font-semibold text-ink transition-colors hover:text-ink/55">
+                  {l.label}
+                </Link>
+              )
+            )}
           </div>
 
-          {/* Right Section - Launch App Button */}
-          <div className="hidden md:flex items-center shrink-0 ml-auto">
-            <Link
-              href={process.env.NEXT_PUBLIC_TOURIST_URL || "http://localhost:3001"}
-              className="bg-[#CCFF00] text-black px-5 py-2.5 rounded-full text-xs font-mono font-bold tracking-wider hover:bg-[#CCFF00]/90 hover:scale-105 active:scale-95 transition-all duration-300 shadow-md shadow-[#CCFF00]/20"
+          <div className="flex items-center gap-2">
+            <a href={TOURIST_URL} className="hidden text-[15px] font-semibold text-ink transition-colors hover:text-ink/55 sm:inline-flex">
+              Log in
+            </a>
+            <a
+              href={TOURIST_URL}
+              className="rounded-full bg-ink px-5 py-2 text-[15px] font-semibold text-paper transition-transform duration-300 hover:scale-[1.03] active:scale-95"
             >
-              Open app
-            </Link>
+              Get the app
+            </a>
           </div>
-
-          {/* Mobile Menu Button */}
-          <button className="md:hidden ml-auto flex flex-col gap-1.5 p-2">
-            <span className="w-5 h-0.5 bg-white rounded-full" />
-            <span className="w-5 h-0.5 bg-white rounded-full" />
-          </button>
-        </nav>
-      </div>
-
-      {/* Mobile Bottom NavBar */}
-      <div className="fixed bottom-0 left-1/2 -translate-x-1/2 mb-6 md:hidden">
-        <NavBar items={APP_NAV_ITEMS} />
+        </div>
       </div>
     </header>
   );
